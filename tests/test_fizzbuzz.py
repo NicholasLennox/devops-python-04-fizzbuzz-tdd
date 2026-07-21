@@ -41,13 +41,24 @@ def test_returns_fizzbuzz_for_multiples_of_three_and_five():
    # Assert 
    assert result == "FizzBuzz" 
 
-def test_invalid_inputs_raise_error():
+def test_negative_number_raises_error():
     # Arrange
     number = -1
 
-    # Act + Assert (exception should be raised)
+    # Act (+Assert)
     with pytest.raises(ValueError) as error:
         convert_fizzbuzz(number)
 
-    # Assert (check message)
-    assert str(error.value) == "Input must be a positive integer"
+    # Assert
+    assert str(error.value) == "Value must be a positive integer"
+
+def test_non_integer_number_raises_error():
+    # Arrange
+    number = "-1"
+
+    # Act (+Assert)
+    with pytest.raises(ValueError) as error:
+        convert_fizzbuzz(number)
+
+    # Assert
+    assert str(error.value) == "Value must be a positive integer"

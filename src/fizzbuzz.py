@@ -1,6 +1,6 @@
 def convert_fizzbuzz(number): 
    if not isinstance(number, int) or number < 1: 
-       raise ValueError("Input must be a positive integer") 
+       raise ValueError("Value must be a positive integer") 
  
    if number % 3 == 0 and number % 5 == 0: 
        return "FizzBuzz" 
